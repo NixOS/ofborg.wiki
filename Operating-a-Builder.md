@@ -30,7 +30,12 @@ index dbb21c2..ceb2381 100644
 # Best Practices
 
  - Only run a builder on a host which is "multi-user", ie: uses the build daemon
- - On Linux, ensure you have sandboxing enabled
+ - Ensure you have sandboxing enabled
+ - On MacOS, ***As of 2017-12-25, ONLY*** run it if you either:
+    - Are using Nix 1.12 from master with the fancy sandboxing code 
+    - Are aware of the problems of not using the sandbox and have judged that to not be a problem for you
+if you don't fit these two, Subscribe to https://github.com/grahamc/ofborg/issues/7 and I'll update / close that when I have good documentation on setting up sandboxing.
+
 
 # Security and Privacy of your builder
 
