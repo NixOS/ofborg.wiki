@@ -33,7 +33,9 @@ If you used `nix-build`, run:
 This is a service I use:
 
 ```nix
-{
+let
+  grahamcofborg = (import ./ofbborg/default.nix).ofborg.rs;
+in {
 users.users.gc-of-borg = {
   description = "GC Of Borg Workers";
   home = "/var/lib/gc-of-borg";
