@@ -1,5 +1,84 @@
 # Standard Setup
 
+```
+nix-shell ./shell.nix
+$ cd ofborg
+$ cargo build
+
+cargo build
+```
+
+or:
+
+```
+nix-build . -A ofborg.rs
+```
+
+then copy `example.config.json` to `config.json` and edit its vars. Set `nix.remote` to an empty string if you're not using the daemon.
+
+If you used `cargo build`, run:
+
+```
+./target/debug/builder ./config.json
+```
+
+If you used `nix-build`, run:
+
+```
+./result/bin/builder ./config.json
+```
+
+## Service
+
+This is a service I use:
+
+```nix
+{
+users.users.gc-of-borg = {
+  description = "GC Of Borg Workers";
+  home = "/var/lib/gc-of-borg";
+  createHome = true;
+  group = "gc-of-borg";
+  uid = 402;
+};
+users.groups.gc-of-borg.gid = 402;
+
+systemd.services.grahamcofborg-builder = {
+  enable = true;
+  after = [ "network.target" "network-online.target" ];
+  wants = [ "network-online.target" ];
+  wantedBy = [ "multi-user.target" ];
+
+  path = with pkgs; [
+    nix
+    git
+    curl
+    bash
+  ];
+  serviceConfig = {
+    User = "gc-of-borg";
+    Group = "gc-of-borg";
+    PrivateTmp = true;
+    WorkingDirectory = "/var/lib/gc-of-borg";
+    Restart = "always";
+  };
+
+  preStart = ''
+    mkdir -p ./nix-test
+  '';
+  script = ''
+    export HOME=/var/lib/gc-of-borg;
+    export NIX_REMOTE=daemon;
+    git config --global user.email "graham+cofborg@example.com"
+    git config --global user.name "GrahamCOfBorg"
+    export RUST_BACKTRACE=1
+    ${grahamcofborg}/bin/builder ${./myconfig.json}
+  '';
+};
+```
+
+## Debugging
+
 If you get:
 
 > Protocol("Unexpected method frame: connection.close, expected: connection.open-ok")
