@@ -34,7 +34,16 @@ This is a service I use:
 
 ```nix
 let
-  grahamcofborg = (import ./ofbborg/default.nix).ofborg.rs;
+  grahamcofborg = builtins.storePath
+    (builtins.fromJSON
+      (builtins.readFile
+        (builtins.fetchurl
+          "https://hydra.nixos.org/job/ofborg/release/ofborg.rs.x86_64-linux/latest/api/get-info"
+        )
+      )
+    ).outPath;
+  # or if you'd prefer run out of a checkout:
+  # grahamcofborg = (import ./ofbborg/default.nix).ofborg.rs;
 in {
 users.users.gc-of-borg = {
   description = "GC Of Borg Workers";
