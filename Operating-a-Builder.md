@@ -28,6 +28,10 @@ If you used `nix-build`, run:
 ./result/bin/builder ./config.json
 ```
 
+### Multiple Builders
+
+Note if you run multiple builders (which you can) they must each have a separately configured `identity`, and probably should also have separate build roots at this time.
+
 ## Service
 
 This is a service I use:
