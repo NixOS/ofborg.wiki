@@ -181,6 +181,10 @@ Then make sure your `/etc/nix/nix.conf` has:
 
 ```
 build-use-sandbox = true
+```
+
+and make sure your nix.conf does ***not*** have:
+```
 pre-build-hook =
 ```
 
