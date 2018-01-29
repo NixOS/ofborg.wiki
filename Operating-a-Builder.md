@@ -76,6 +76,7 @@ systemd.services.grahamcofborg-builder = {
     PrivateTmp = true;
     WorkingDirectory = "/var/lib/gc-of-borg";
     Restart = "always";
+    RestartSec = "10s";
   };
 
   preStart = ''
