@@ -88,10 +88,12 @@ systemd.services.grahamcofborg-builder = {
     git config --global user.email "graham+cofborg@example.com"
     git config --global user.name "GrahamCOfBorg"
     export RUST_BACKTRACE=1
-    ${grahamcofborg}/bin/builder ${./myconfig.json}
+    ${grahamcofborg}/bin/builder /path/to/myconfig.json
   '';
 };
 ```
+
+Please avoid putting the builder config in to the Nix store.
 
 ## Debugging
 
