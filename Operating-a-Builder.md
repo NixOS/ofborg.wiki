@@ -107,7 +107,7 @@ If you get:
 
 > "error: access to path '/private/var/lib/ofborg/checkout/repo/af830982ebfb48a0b27598205be6f7ea/builder/lnl7-mac/default.nix' is forbidden in restricted mode
 
-it means your `checkout.root` uses /var/lib/ofborg/checkouts instead of the full canonical path /var/lib/ofborg/checkouts
+it means your `checkout.root` uses /var instead of the full canonical path /private/var/lib/ofborg/checkouts
 
 If you get:
 
