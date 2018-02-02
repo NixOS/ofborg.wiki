@@ -105,6 +105,12 @@ it means your credentials don't have enough permissions.
 
 If you get:
 
+> "error: access to path '/private/var/lib/ofborg/checkout/repo/af830982ebfb48a0b27598205be6f7ea/builder/lnl7-mac/default.nix' is forbidden in restricted mode
+
+it means your `checkout.root` uses /var/lib/ofborg/checkouts instead of the full canonical path /var/lib/ofborg/checkouts
+
+If you get:
+
 > thread 'main' panicked at 'Running "nix-build": Error { repr: Os { code: 2, message: "No such file or directory" } }'
 
 it means nix-build isn't executable, and if you're on a mac you might need this annoying patch:
@@ -230,4 +236,3 @@ couldn't change to directory of ‘/nix/var/nix/daemon-socket/socket’: No such
 ```
 
 If you'd rather your home directory / user account information not exposed, ensure the build root is outside of your home directory.
-
