@@ -109,27 +109,6 @@ If you get:
 
 it means your `checkout.root` uses /var instead of the full canonical path /private/var/lib/ofborg/checkouts
 
-If you get:
-
-> thread 'main' panicked at 'Running "nix-build": Error { repr: Os { code: 2, message: "No such file or directory" } }'
-
-it means nix-build isn't executable, and if you're on a mac you might need this annoying patch:
-
-
-```diff
-diff --git a/ofborg/src/nix.rs b/ofborg/src/nix.rs
-index dbb21c2..ceb2381 100644
---- a/ofborg/src/nix.rs
-+++ b/ofborg/src/nix.rs
-@@ -40,7 +40,7 @@ impl Nix {
-             attrargs.push(attr);
-         }
- 
--        return self.safely("nix-build", nixpkgs, attrargs, true);
-+        return self.safely("/nix/var/nix/profiles/default/bin/nix-build", nixpkgs, attrargs, true);
-     }
-```
-
 # Best Practices
 
  - Only run a builder on a host which is "multi-user", ie: uses the build daemon
