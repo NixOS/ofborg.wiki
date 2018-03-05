@@ -10,6 +10,14 @@ nix-channel --add https://github.com/NixOS/ofborg/archive/released.tar.gz ofborg
 nix-channel --update
 ```
 
+Setup the config file, do __not__ use store paths for this. Without sandboxing builds can potentially read the entire store on the host, exposing secrets in the process.
+
+```
+# Setup config
+sudo mkdir -p /var/lib/ofborg
+sudo $EDITOR /var/lib/ofborg/config.json
+```
+
 There's an example darwin [configuration.nix](https://github.com/LnL7/nix-darwin/blob/master/modules/examples/ofborg.nix) that can be used as a starting point. This includes some useful defaults like automatic garbage collecting. NOTE: Some options like `nix.buildCores` probably don't have a correct default value, edit those before or during the install process.
 
 ```
@@ -17,13 +25,4 @@ There's an example darwin [configuration.nix](https://github.com/LnL7/nix-darwin
 mkdir ~/.nixpkgs
 curl -o ~/.nixpkgs/darwin-configuration.nix https://raw.githubusercontent.com/LnL7/nix-darwin/master/modules/examples/ofborg.nix
 nix-shell https://github.com/LnL7/nix-darwin/archive/master.tar.gz -A installer
-```
-
-Finally setup the config file, make sure __not__ to use store paths for this. Without sandboxing builds can potentially read the entire store on the host, exposing secrets in the process.
-
-```
-# Setup config
-sudo mkdir -p /var/lib/ofborg
-sudo $EDITOR /var/lib/ofborg/config.json
-sudo chown -R ofborg:ofborg /var/lib/ofborg
 ```
