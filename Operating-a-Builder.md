@@ -1,32 +1,46 @@
-# Standard Setup
+# Basic Setup
 
+We recommend you create a special user for ofborg operation. This user should
+have a name and email configured with `git` in order to allow non-interactive
+merges. For example:
+
+```shell
+$ git config --global user.name "ofborg"
+$ git config --global user.email "ofborg@example.com"
 ```
-nix-shell ./shell.nix
+
+To get started, run:
+
+```shell
+$ nix-shell ./shell.nix
 $ cd ofborg
 $ cargo build
-
-cargo build
 ```
 
-or:
+Next, copy [`example.config.json`](https://github.com/NixOS/ofborg/blob/released/example.config.json) to `config.json` and
+edit its contents as you see fit. Set `nix.remote` to an empty string if you are
+not using the daemon.
 
-```
-nix-build . -A ofborg.rs
-```
+You can then run the builder like so:
 
-then copy `example.config.json` to `config.json` and edit its vars. Set `nix.remote` to an empty string if you're not using the daemon.
-
-If you used `cargo build`, run:
-
-```
-./target/debug/builder ./config.json
+```shell
+$ ./target/debug/builder ./config.json
 ```
 
-If you used `nix-build`, run:
+[`config.public.json`](https://github.com/NixOS/ofborg/blob/released/config.public.json) contains ofborg's public configuration for the Nixpkgs
+repository, which is then merged with a private configuration file of
+credentials. These files contain some special keys like trusted users and log
+storage and are only used in the backend processing tasks. Thus, there is no
+need for them on builders.
 
-```
-./result/bin/builder ./config.json
-```
+Make sure that the ofborg user has access to `/dev/kvm`, as it is necessary for
+running tests.
+
+If you want to run multiple builder instances on the same physical machine
+please make sure they use different configurations with different instance identities
+(same username/password is OK) and different repository paths. Running two
+builders with the same configuration risks data corruption.
+
 
 ### Multiple Builders
 
