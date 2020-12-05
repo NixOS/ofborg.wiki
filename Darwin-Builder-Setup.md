@@ -33,7 +33,7 @@ curl -o ~/.nixpkgs/darwin-configuration.nix https://raw.githubusercontent.com/Ln
 nix-shell https://github.com/LnL7/nix-darwin/archive/master.tar.gz -A installer
 ```
 
-# Sandboxing
+## Sandboxing
 
 Sandboxing isn't enabled by default on darwin and still has some quirks when used out of the box with the stable version of nix.
 The following options loosen the sandbox enough for most things to work while still preventing obvious violations.
