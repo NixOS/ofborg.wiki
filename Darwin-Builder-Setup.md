@@ -1,5 +1,11 @@
 # Setup a builder using nix-darwin
 
+The rest of the instructions assume nix was installed with the daemon enabled.
+
+```sh
+sh <(curl -L https://nixos.org/nix/install) --daemon
+```
+
 Since nix-darwin includes a service module for ofborg it's probably the easiest way too setup a builder on macOS. To get started with follow the [installer instructions](https://github.com/LnL7/nix-darwin/blob/master/README.md#install).
 
 First get the ofborg sources, this can be done with a local clone or using a github channel like this.
