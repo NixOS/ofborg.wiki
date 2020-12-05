@@ -24,7 +24,9 @@ sudo mkdir -p /var/lib/ofborg
 sudo $EDITOR /var/lib/ofborg/config.json
 ```
 
-There's an example darwin [configuration.nix](https://github.com/LnL7/nix-darwin/blob/master/modules/examples/ofborg.nix) that can be used as a starting point. This includes some useful defaults like automatic garbage collecting. NOTE: Some options like `nix.buildCores` probably don't have a good default value, edit those before or during the install process.
+>  NOTE: Make sure to reference /private/var or /private/tmp in the config instead of their symlinks in `/`, otherwise strict evaluation will refuse to evaluate expressions of builds.
+
+There's an example darwin [configuration.nix](https://github.com/LnL7/nix-darwin/blob/master/modules/examples/ofborg.nix) that can be used as a starting point. This includes some useful defaults like automatic garbage collecting.
 
 ```
 # Install nix-darwin.
@@ -32,6 +34,8 @@ mkdir ~/.nixpkgs
 curl -o ~/.nixpkgs/darwin-configuration.nix https://raw.githubusercontent.com/LnL7/nix-darwin/master/modules/examples/ofborg.nix
 nix-shell https://github.com/LnL7/nix-darwin/archive/master.tar.gz -A installer
 ```
+
+>  NOTE: Some options like `nix.buildCores` probably don't have a good default value, edit those before or during the install process.
 
 ## Sandboxing
 
