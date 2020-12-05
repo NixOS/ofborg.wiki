@@ -32,3 +32,15 @@ mkdir ~/.nixpkgs
 curl -o ~/.nixpkgs/darwin-configuration.nix https://raw.githubusercontent.com/LnL7/nix-darwin/master/modules/examples/ofborg.nix
 nix-shell https://github.com/LnL7/nix-darwin/archive/master.tar.gz -A installer
 ```
+
+# Sandboxing
+
+Sandboxing isn't enabled by default on darwin and still has some quirks when used out of the box with the stable version of nix.
+The following options loosen the sandbox enough for most things to work while still preventing obvious violations.
+
+```nix
+{
+  nix.useSandbox = true;
+  nix.sandboxPaths = [ "/System/Library/Frameworks" "/System/Library/PrivateFrameworks" "/usr/bin/env" "/bin/sh" "/bin/bash" "/usr/lib" "/private/tmp" "/private/var/tmp" ];
+}
+```
